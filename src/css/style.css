@@ -162,3 +162,6 @@ button[disabled] { opacity: 0.45; cursor: default; }
   #banner.on { animation-duration: 2.8s; animation-name: fadeonly; }
   @keyframes fadeonly { 0%, 100% { opacity: 0; } 15%, 80% { opacity: 1; } }
 }
+
+/* Pause sitzt jetzt in der gemeinsamen peppigminze-Leiste (pm-kit.js) */
+#btnPause { display: none !important; }

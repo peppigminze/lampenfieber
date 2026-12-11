@@ -11,6 +11,7 @@ import { createAudio } from './ui/audio.js';
 import { createScreens, hintText } from './ui/screens.js';
 import { handleEvents, tickJuice } from './ui/juice.js';
 import { loadMeta, saveMeta, wipeMeta } from './ui/storage.js';
+import { mountBar } from './ui/pmbar.js';
 
 const STEP = 1 / 60;
 const $ = (s) => document.querySelector(s);
@@ -297,6 +298,14 @@ async function boot() {
 
   applySettings();
   to('title');
+  // Gemeinsame peppigminze-Leiste (Hub-Link, Ton, Anleitung, Einstellungen, Pause)
+  mountBar({
+    screen: () => G.app.screen,
+    settings: () => G.meta.settings,
+    apply: () => { applySettings(); save(); },
+    pause: () => pause(),
+    nav: (screen) => onAction('nav', screen),
+  });
   setTimeout(() => curtain(false), 120);
   document.body.classList.add('ready');
   window.__G = G;

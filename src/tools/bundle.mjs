@@ -47,8 +47,11 @@ const data = JSON.stringify(loadData()).replace(/<\/script/gi, '<\\/script');
 const css = readFileSync(join(root, 'css/style.css'), 'utf8');
 let html = readFileSync(join(root, 'index.html'), 'utf8');
 html = html.replace('<link rel="stylesheet" href="css/style.css">', () => `<style>\n${css}</style>`);
+// Gemeinsame peppigminze-Leiste ebenfalls inline, damit die Single-File-Version ohne externe Dateien auskommt
+const kit = readFileSync(join(root, 'pm-kit.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
+html = html.replace('<script src="pm-kit.js"></script>', () => `<script>\n${kit}</script>`);
 html = html.replace('<script type="module" src="main.js"></script>', () => `<script>window.__GAME_DATA__ = ${data};</script>\n<script type="module">\n${js}</script>`);
-if (html.includes('src="main.js"') || html.includes('href="css/')) throw new Error('bundle replacement failed');
+if (html.includes('src="main.js"') || html.includes('href="css/') || html.includes('src="pm-kit.js"')) throw new Error('bundle replacement failed');
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist/index.html'), html);
 console.log(`dist/index.html: ${(html.length / 1024).toFixed(1)} KB, ${order.length} modules: ${order.map((r) => relative('.', r)).join(', ')}`);
