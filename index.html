@@ -6,6 +6,19 @@
 <meta name="theme-color" content="#120d22">
 <meta name="description" content="Lampenfieber: ein Schattentheater in fünf Akten.">
 <title>Lampenfieber</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="peppigminze">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Lampenfieber">
+<meta property="og:description" content="Lampenfieber: ein Schattentheater in fünf Akten.">
+<meta property="og:url" content="https://peppigminze.github.io/lampenfieber/">
+<meta property="og:image" content="https://peppigminze.github.io/lampenfieber/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lampenfieber">
 <style>
 :root {
   --display: "Bodoni 72", "Bodoni MT", Didot, "Iowan Old Style", Georgia, serif;
@@ -3762,5 +3775,6 @@ boot().catch((e) => {
 return {  };
 })();
 </script>
+<script>if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });</script>
 </body>
 </html>
