@@ -1,6 +1,6 @@
 # Lampenfieber
 
-**Spielen:** https://peppigminze.github.io/ueberraschungzwei/
+**Spielen:** https://peppigminze.github.io/lampenfieber/
 
 `index.html` im Root ist die gebündelte Single-File-Version. Der Quellcode liegt in `src/` (dort `node tools/bundle.mjs` ausführen, Ergebnis in `src/dist/index.html`).
 
