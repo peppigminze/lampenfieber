@@ -70,6 +70,7 @@ export function createScreens(root, H) {
             <button data-act="nav" data-arg="stats">Programmheft</button>
             <button data-act="nav" data-arg="howto">Anleitung</button>
           </div>
+          ${window.PMBoard ? '<button data-act="online">Online-Bestenliste<small>peppigminze-Konto</small></button>' : ''}
           <button class="ghost" data-act="nav" data-arg="settings">Einstellungen</button>
         </nav>
       </div>`;
@@ -141,7 +142,7 @@ export function createScreens(root, H) {
         <dt>Glut</dt><dd>+${res.glut}</dd></dl>
         ${res.gradeUp ? `<p class="unlock">Fiebergrad ${ROMAN[best.maxGrade - 1]} freigeschaltet.</p>` : ''}
         ${ach ? `<h3>Neue Erfolge</h3><ul class="achlist">${ach}</ul>` : ''}
-        <div class="actions"><button class="ghost" data-act="totitle">Zum Titel</button><button data-act="toselect">Laterne wählen</button><button class="primary" data-act="again" data-focus>Noch einmal</button></div></div>`;
+        <div class="actions"><button class="ghost" data-act="totitle">Zum Titel</button>${window.PMBoard ? '<button data-act="online">Online-Bestenliste</button>' : ''}<button data-act="toselect">Laterne wählen</button><button class="primary" data-act="again" data-focus>Noch einmal</button></div></div>`;
     },
     workshop(p) {
       const { meta, data } = p;

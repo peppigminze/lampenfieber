@@ -40,6 +40,12 @@ async function boot() {
   const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   const device = () => (input.lastDevice === 'touch' || (coarse && input.lastDevice !== 'pad') ? 'touch' : 'keys');
   const save = () => saveMeta(G.meta);
+  // Online-Bestenliste (pm-cloud.js + pm-board.js, peppigminze-Konto). Spielen geht ohne Konto.
+  const board = window.PMBoard ? window.PMBoard.create({
+    app: 'lampenfieber', lang: 'de', title: 'Online-Bestenliste', color: '#ffcf87',
+    fields: [{ key: 'score', label: 'Punkte' }],
+    scores: () => ({ score: G.meta.stats.bestScore }),
+  }) : null;
   const applySettings = () => {
     const s = G.meta.settings;
     au.settings(s); fx.setQuality(s.fx);
@@ -97,6 +103,7 @@ async function boot() {
     const sum = summary(run);
     const res = applyRun(G.meta, data, sum);
     save();
+    if (board) board.submit();   // nur wenn angemeldet
     to('over', { sum, res, best: G.meta });
   }
 
@@ -125,6 +132,7 @@ async function boot() {
       case 'totitle': G.run = null; to('title'); break;
       case 'toselect': G.run = null; to('select'); break;
       case 'again': startRun(G.sel.mode); break;
+      case 'online': if (board) board.open(); break;
       case 'buy': if (buy(data, m, arg)) { save(); au.sfx('pick'); show('workshop'); } break;
       case 'set': {
         const s = m.settings;

@@ -1,5 +1,5 @@
 // Lampenfieber Service Worker – App-Shell offline. Same-Origin: Netzwerk zuerst, Cache als Rückfall.
-const CACHE = 'lampenfieber-v1';
+const CACHE = 'lampenfieber-v2';
 const ASSETS = [
   "./",
   "./icons/icon-192.png",
@@ -29,6 +29,8 @@ const ASSETS = [
   "./src/logic/upgrades.js",
   "./src/logic/world.js",
   "./src/main.js",
+  "./src/pm-board.js",
+  "./src/pm-cloud.js",
   "./src/pm-kit.js",
   "./src/ui/audio.js",
   "./src/ui/fx.js",

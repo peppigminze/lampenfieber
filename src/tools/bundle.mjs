@@ -51,7 +51,25 @@ html = html.replace('<link rel="stylesheet" href="css/style.css">', () => `<styl
 const kit = readFileSync(join(root, 'pm-kit.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
 html = html.replace('<script src="pm-kit.js"></script>', () => `<script>\n${kit}</script>`);
 html = html.replace('<script type="module" src="main.js"></script>', () => `<script>window.__GAME_DATA__ = ${data};</script>\n<script type="module">\n${js}</script>`);
+// Konto und Online-Bestenliste bleiben eigene Dateien (pm-cloud.js wird byte-gleich geprüft); die Root-index.html lädt sie aus src/
+html = html.replace('<script src="pm-cloud.js"></script>', '<script src="src/pm-cloud.js"></script>').replace('<script src="pm-board.js"></script>', '<script src="src/pm-board.js"></script>');
 if (html.includes('src="main.js"') || html.includes('href="css/') || html.includes('src="pm-kit.js"')) throw new Error('bundle replacement failed');
+// Nur in der Root-Version (GitHub Pages): Open Graph, Manifest, Icons und Service Worker
+const ROOT_HEAD = `<meta property="og:type" content="website">
+<meta property="og:site_name" content="peppigminze">
+<meta property="og:locale" content="de_CH">
+<meta property="og:title" content="Lampenfieber">
+<meta property="og:description" content="Lampenfieber: ein Schattentheater in fünf Akten.">
+<meta property="og:url" content="https://peppigminze.github.io/lampenfieber/">
+<meta property="og:image" content="https://peppigminze.github.io/lampenfieber/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lampenfieber">`;
+const ROOT_SW = `<script>if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });</script>`;
+html = html.replace('</title>\n', () => `</title>\n${ROOT_HEAD}\n`).replace('</body>', () => `${ROOT_SW}\n</body>`);
 mkdirSync(join(root, 'dist'), { recursive: true });
 writeFileSync(join(root, 'dist/index.html'), html);
 console.log(`dist/index.html: ${(html.length / 1024).toFixed(1)} KB, ${order.length} modules: ${order.map((r) => relative('.', r)).join(', ')}`);
